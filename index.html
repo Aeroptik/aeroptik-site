@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEROPTIK — Imagerie aérienne par drone</title>
+  <meta name="description" content="Prises de vue aériennes, inspection visuelle et images exploitables pour le bâtiment, l’immobilier et les professionnels.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-soft: #171a21;
+      --card: #1d212a;
+      --text: #f4f4f4;
+      --muted: #b4bbc7;
+      --accent: #f59a23;
+      --line: rgba(255,255,255,.08);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #0d0f13 0%, #12161d 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(15,17,21,.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      font-size: 1rem;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    nav ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    nav a:hover { color: #fff; }
+
+    .hero {
+      padding: 96px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(245,154,35,.14);
+      color: #ffd29b;
+      border: 1px solid rgba(245,154,35,.22);
+      font-size: .86rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      line-height: .96;
+      letter-spacing: -.04em;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 62ch;
+    }
+
+    .hero-tagline {
+      font-size: 1.12rem;
+      color: #d0d6e0;
+      max-width: 760px;
+      margin: -2px 0 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: .2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,.03);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,.07);
+      transform: translateY(-1px);
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .hero-notes span {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #1b2028 0%, #12161d 100%);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.28);
+    }
+
+    .hero-visual {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(245,154,35,.08), rgba(245,154,35,0) 35%), linear-gradient(135deg, #252a34, #0e1116 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      min-height: 280px;
+    }
+
+    .hero-visual img {
+      width: min(100%, 320px);
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 30px rgba(0,0,0,.35));
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini-stats div {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .mini-stats strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    section { padding: 72px 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 26px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      line-height: 1.05;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.18);
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin: 0;
+      color: #d7dce6;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .shot {
+      min-height: 320px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      position: relative;
+      background: #111;
+      box-shadow: 0 14px 40px rgba(0,0,0,.22);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .shot:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 46px rgba(0,0,0,.28);
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.76));
+      z-index: 1;
+    }
+
+    .shot-text {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      z-index: 2;
+    }
+
+    .shot-text strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .shot-text span {
+      color: #d0d5de;
+      font-size: .92rem;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(245,154,35,.15);
+      color: #ffcc8a;
+      font-weight: 700;
+      margin-bottom: 14px;
+      border: 1px solid rgba(245,154,35,.24);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-box .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .contact-box .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .contact-list strong { color: #fff; }
+
+    footer {
+      padding: 28px 0 44px;
+      color: #9ea6b4;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .contact-box,
+      .services,
+      .portfolio,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul { display: none; }
+      .hero { padding-top: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Accueil AEROPTIK">
+        <img src="logo-aeroptik.png" alt="AEROPTIK logo">
+        <span>AEROPTIK</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#services">Prestations</a></li>
+          <li><a href="#portfolio">Réalisations</a></li>
+          <li><a href="#process">Méthode</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Imagerie aérienne par drone</span>
+          <h1>Des images propres, utiles et impactantes.</h1>
+          <p class="hero-tagline">Prises de vue aériennes, inspection visuelle et images exploitables pour le bâtiment, l’immobilier et les professionnels.</p>
+          <p>
+            AEROPTIK réalise des prises de vue aériennes, inspections visuelles et contenus photo/vidéo pour l'immobilier,
+            le bâtiment, les artisans et les professionnels qui veulent montrer, contrôler ou valoriser un site.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Demander un devis</a>
+            <a class="btn btn-secondary" href="#portfolio">Voir les réalisations</a>
+          </div>
+          <div class="hero-notes">
+            <span>Immobilier</span>
+            <span>Inspection toiture</span>
+            <span>Suivi de chantier</span>
+            <span>Photo & vidéo</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-visual">
+            <img src="logo-aeroptik.png" alt="Logo AEROPTIK">
+          </div>
+          <div class="mini-stats">
+            <div>
+              <strong>Photos</strong>
+              <span>Valorisation de biens, sites et bâtiments</span>
+            </div>
+            <div>
+              <strong>Inspection</strong>
+              <span>Vue rapide et sécurisée des zones en hauteur</span>
+            </div>
+            <div>
+              <strong>Vidéo</strong>
+              <span>Contenus courts, dynamiques et professionnels</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Prestations</h2>
+          <p>Des services clairs, utiles et adaptés aux besoins des professionnels, du bâtiment à l’immobilier.</p>
+        </div>
+        <div class="services">
+          <article class="card">
+            <h3>Inspection technique par drone</h3>
+            <p>Contrôle visuel de toiture, façade, gouttières, structures et zones difficiles d’accès sans intervention lourde en hauteur.</p>
+            <ul>
+              <li>Toitures, façades, bâtiments industriels</li>
+              <li>Repérage visuel d’anomalies ou zones à vérifier</li>
+              <li>Supports photo et vidéo pour analyse ou échange client</li>
+              <li>Intervention rapide selon faisabilité</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Prises de vue immobilières</h3>
+            <p>Photos et vidéos aériennes pour mettre en valeur un bien, un terrain, un immeuble ou un programme immobilier.</p>
+            <ul>
+              <li>Vue d’ensemble de l’environnement</li>
+              <li>Valorisation de maison, immeuble, terrain ou lotissement</li>
+              <li>Livrables adaptés au web et aux annonces</li>
+              <li>Format simple, propre et exploitable rapidement</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Photo & vidéo pour professionnels</h3>
+            <p>Création de contenus aériens pour artisans, entreprises, chantiers, communication locale ou présentation d’activité.</p>
+            <ul>
+              <li>Capsules vidéo courtes</li>
+              <li>Plans drone pour site web et réseaux sociaux</li>
+              <li>Mise en valeur d’un site, d’un savoir-faire ou d’un chantier</li>
+              <li>Approche sobre, lisible et professionnelle</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-drone">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pourquoi faire appel à un drone ?</h2>
+          <p>Le drone permet d’obtenir une vision plus rapide, plus large et souvent plus utile qu’une prise de vue au sol seule.</p>
+        </div>
+        <div class="services">
+          <article class="card">
+            <h3>Gagner en visibilité</h3>
+            <p>Une vue aérienne donne immédiatement une lecture globale du site, de son environnement et de son état général.</p>
+          </article>
+          <article class="card">
+            <h3>Accéder aux zones complexes</h3>
+            <p>Le drone facilite l’observation de zones en hauteur ou difficilement accessibles sans mise en place lourde.</p>
+          </article>
+          <article class="card">
+            <h3>Créer un support exploitable</h3>
+            <p>Photos et vidéos peuvent être utilisées pour informer, décider, rassurer un client ou valoriser un projet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <h2>Réalisations</h2>
+          <p>Quelques exemples de prises de vue aériennes pour l’immobilier, le chantier et l’inspection visuelle.</p>
+        </div>
+        <div class="portfolio">
+          <article class="shot">
+            <img src="images/chateau.jpg" alt="Photo aérienne d'un château et de son environnement">
+            <div class="shot-text">
+              <strong>Valorisation immobilière</strong>
+              <span>Vue aérienne d’ensemble pour mettre en valeur un bien, son implantation et son environnement.</span>
+            </div>
+          </article>
+          <article class="shot">
+            <img src="images/grand_paris.jpg" alt="Suivi de chantier vu par drone">
+            <div class="shot-text">
+              <strong>Suivi de chantier</strong>
+              <span>Observation précise d’une zone de travail pour documenter l’avancement et faciliter la lecture du chantier.</span>
+            </div>
+          </article>
+          <article class="shot">
+            <img src="images/hero-Toit_tuiles.jpg" alt="Inspection de toiture par drone">
+            <div class="shot-text">
+              <strong>Inspection toiture</strong>
+              <span>Prise de vue haute résolution permettant de zoomer et d’identifier des détails comme une tuile fissurée ou un élément dégradé.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="image-quality">
+      <div class="container">
+        <div class="section-head">
+          <h2>Des images précises et exploitables</h2>
+          <p>Les prises de vue sont réalisées avec un drone de dernière génération permettant d’obtenir des images détaillées et exploitables pour l’analyse ou la communication.</p>
+        </div>
+        <div class="services">
+          <article class="card">
+            <h3>Haute résolution</h3>
+            <p>Les photos capturées offrent un niveau de détail élevé permettant d’observer précisément un élément d’un bâtiment, d’une toiture ou d’une structure.</p>
+          </article>
+          <article class="card">
+            <h3>Zoom et analyse</h3>
+            <p>Une image peut être agrandie pour inspecter un point précis : tuile cassée, fissure, élément technique ou zone à vérifier.</p>
+          </article>
+          <article class="card">
+            <h3>Support de décision</h3>
+            <p>Les images servent de support clair pour échanger avec un client, un artisan ou un gestionnaire de chantier.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>Une méthode simple</h2>
+          <p>Le but est d’aller vite, de rester clair, et de livrer un résultat exploitable sans complexité inutile.</p>
+        </div>
+        <div class="process">
+          <article class="card">
+            <div class="step-number">1</div>
+            <h3>Prise de contact</h3>
+            <p>Tu expliques le besoin, le lieu, le délai souhaité et le type de rendu attendu.</p>
+          </article>
+          <article class="card">
+            <div class="step-number">2</div>
+            <h3>Préparation</h3>
+            <p>Analyse de la zone de vol et vérification des autorisations nécessaires avant intervention.</p>
+          </article>
+          <article class="card">
+            <div class="step-number">3</div>
+            <h3>Captation</h3>
+            <p>Réalisation des prises de vue photo ou vidéo dans le respect du cadre prévu.</p>
+          </article>
+          <article class="card">
+            <div class="step-number">4</div>
+            <h3>Livraison</h3>
+            <p>Envoi des fichiers sélectionnés dans un format simple à exploiter rapidement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>À propos</h2>
+          <p>AEROPTIK est une activité de prise de vue aérienne par drone orientée vers l’image utile : observation, analyse et mise en valeur d’un site.</p>
+        </div>
+        <div class="services">
+          <article class="card">
+            <h3>Télépilote déclaré</h3>
+            <p>Les opérations sont réalisées dans le respect de la réglementation en vigueur pour les vols de drone et la captation d’images aériennes.</p>
+          </article>
+          <article class="card">
+            <h3>Matériel professionnel</h3>
+            <p>Utilisation d’un drone équipé d’une caméra haute résolution permettant de capturer des images détaillées, propres et exploitables.</p>
+          </article>
+          <article class="card">
+            <h3>Approche terrain</h3>
+            <p>L’objectif est de produire des images claires, utiles et compréhensibles pour un client, un artisan ou un gestionnaire de chantier.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>Un projet, une question ou un besoin ponctuel ? Le plus simple est d’envoyer un message avec quelques informations sur votre demande.</p>
+        </div>
+        <div class="contact-box">
+          <div class="card">
+            <h3>Demande de prestation</h3>
+            <p>Pour faciliter l’échange et obtenir une réponse rapide, vous pouvez préciser :</p>
+            <ul>
+              <li>le type de prestation (inspection, immobilier, photo ou vidéo)</li>
+              <li>la localisation du site</li>
+              <li>le délai souhaité</li>
+              <li>le type de livrable attendu</li>
+            </ul>
+            <p><strong>Email :</strong><br><a href="mailto:contact@aeroptik.fr">contact@aeroptik.fr</a></p>
+            <p>Une réponse est généralement apportée rapidement après réception du message.</p>
+          </div>
+          <div class="card">
+            <h3>Zone d’intervention</h3>
+            <p>AEROPTIK intervient pour des missions liées à l’inspection visuelle de bâtiments, au suivi de chantier, à la mise en valeur immobilière ou à la création de contenus aériens pour professionnels.</p>
+            <p>Chaque intervention est étudiée selon la localisation, la faisabilité réglementaire et les conditions de vol.</p>
+            <p><strong>Réponse rapide</strong> pour les demandes de devis ou d’information envoyées par email.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© AEROPTIK — Imagerie aérienne, photo et vidéo par drone.</div>
+  </footer>
+</body>
+</html>
